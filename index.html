@@ -6,14 +6,16 @@
   <title>Team Hub — DI 26–27</title>
   <style>
     :root {
-      --bg: #90aeb2;          /* Your signature muted slate-teal */
+      --bg: #90aeb2;          /* Your signature slate-teal background */
       --nav: #24474c;         /* Deep Lab Legends teal */
-      --paper: #f7f4ec;       /* Warm matte paper card */
-      --ink: #1e2d2f;         /* Soft charcoal ink */
-      --muted: #5a6d70;       /* Muted text */
-      --purple: #5b4b7a;      /* Lab Legends rival purple */
-      --teal-btn: #2d6268;    /* Solid matte teal */
-      --border: #d5cfc0;      /* Subtle warm paper edge */
+      --card: #e9e4f2;        /* Soft matte lavender-gray card */
+      --card-inner: #ddd6ea;  /* Muted light-purple inner surface */
+      --ink: #1e2430;         /* Dark slate-purple ink */
+      --muted: #55596b;       /* Muted description text */
+      --teal: #2dd4bf;        /* Lab Legends flask teal */
+      --purple: #7c5dfa;      /* Lab Legends rival purple */
+      --teal-btn: #2d6268;    /* Matte teal button */
+      --border: #cfc7de;      /* Subtle purple-gray divider */
     }
 
     * {
@@ -34,7 +36,7 @@
     /* TOP BAR */
     .navbar {
       background-color: var(--nav);
-      color: #f7f4ec;
+      color: #f4f2f8;
       padding: 1rem 1.75rem;
       display: flex;
       justify-content: space-between;
@@ -49,12 +51,13 @@
       gap: 0.75rem;
     }
 
+    /* RESTORED TWO-TONE BADGE */
     .brand-tag {
-      background-color: var(--purple);
-      color: #f7f4ec;
-      font-weight: 700;
+      background: linear-gradient(135deg, var(--teal), var(--purple));
+      color: #0d1b1e;
+      font-weight: 800;
       font-size: 0.85rem;
-      padding: 0.3rem 0.65rem;
+      padding: 0.32rem 0.65rem;
       border-radius: 6px;
       letter-spacing: 0.5px;
     }
@@ -68,7 +71,7 @@
     /* TOP-RIGHT MENU BUTTON */
     .menu-btn {
       background-color: var(--teal-btn);
-      color: #f7f4ec;
+      color: #f4f2f8;
       border: none;
       padding: 0.6rem 1rem;
       border-radius: 6px;
@@ -97,7 +100,7 @@
       display: block;
       height: 2px;
       width: 100%;
-      background-color: #f7f4ec;
+      background-color: #f4f2f8;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
@@ -117,7 +120,7 @@
       top: 100%;
       right: 1.75rem;
       width: 220px;
-      background-color: var(--paper);
+      background-color: var(--card);
       border-radius: 0 0 8px 8px;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
       overflow: hidden;
@@ -153,12 +156,12 @@
     }
 
     .dropdown-menu button:hover {
-      background-color: #ebe5d5;
+      background-color: var(--card-inner);
     }
 
     .dropdown-menu button.active {
       background-color: var(--purple);
-      color: #f7f4ec;
+      color: #ffffff;
     }
 
     /* MAIN SINGLE-SECTION AREA */
@@ -179,7 +182,7 @@
     }
 
     .card {
-      background-color: var(--paper);
+      background-color: var(--card);
       border-radius: 10px;
       padding: 2rem;
       box-shadow: 0 6px 0 rgba(36, 71, 76, 0.28);
@@ -188,12 +191,19 @@
     .card h1 {
       font-size: 1.65rem;
       color: var(--nav);
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card .desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      margin-bottom: 1.4rem;
     }
 
     /* TEAM VALUES IMAGE / TBD BOX */
     .values-box {
-      background-color: #eee9dc;
+      background-color: var(--card-inner);
       border-radius: 8px;
       padding: 1.25rem;
       text-align: center;
@@ -208,7 +218,7 @@
 
     .tbd-box {
       padding: 4rem 1.5rem;
-      background-color: #e4decb;
+      background-color: #d3cae4;
       border-radius: 6px;
       color: var(--muted);
       font-weight: 700;
@@ -218,7 +228,7 @@
 
     .placeholder-box {
       padding: 3rem 1.5rem;
-      background-color: #eee9dc;
+      background-color: var(--card-inner);
       border-radius: 8px;
       text-align: center;
       color: var(--muted);
@@ -258,8 +268,8 @@
     <section id="view-values" class="view active">
       <div class="card">
         <h1>Team Values</h1>
+        <p class="desc">Values chosen by our team. Everyone agrees to follow them and hold each other accountable.</p>
         <div class="values-box">
-          <!-- Save your Canva screenshot as values-tbd.png in the repo -->
           <img src="values-tbd.png" alt="Team Values" onerror="this.style.display='none'; document.getElementById('tbdFallback').style.display='block';" />
           <div id="tbdFallback" class="tbd-box" style="display:none;">TBD</div>
         </div>
@@ -269,6 +279,7 @@
     <section id="view-progress" class="view">
       <div class="card">
         <h1>Progress Tracker</h1>
+        <p class="desc">What we've completed so far and what's left before competition day.</p>
         <div class="placeholder-box">Progress Tracker</div>
       </div>
     </section>
@@ -276,6 +287,7 @@
     <section id="view-scoring" class="view">
       <div class="card">
         <h1>Scoring</h1>
+        <p class="desc">What earns points in Lab Legends and how much each element is worth.</p>
         <div class="placeholder-box">Scoring</div>
       </div>
     </section>
@@ -283,6 +295,7 @@
     <section id="view-budget" class="view">
       <div class="card">
         <h1>Budget Tracker</h1>
+        <p class="desc">How much of our challenge budget we've used and what's left.</p>
         <div class="placeholder-box">Budget Tracker</div>
       </div>
     </section>
@@ -290,6 +303,7 @@
     <section id="view-homework" class="view">
       <div class="card">
         <h1>Homework</h1>
+        <p class="desc">Tasks assigned during our session—check yours off once it's done.</p>
         <div class="placeholder-box">Homework</div>
       </div>
     </section>
