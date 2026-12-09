@@ -777,6 +777,13 @@
       return val === true || String(val).toUpperCase() === "TRUE";
     }
 
+    function formatDate(val) {
+      if (!val) return '';
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return val;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
     // RENDER TASKS
     function renderTasks() {
       const container = document.getElementById('tasks-container');
@@ -850,7 +857,7 @@
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${row.session || ''}</td>
+          <td>${formatDate(row.session)}</td>
           <td><strong>${row.item}</strong><br><span style="color:var(--muted);font-size:0.8rem;">${row.purpose || ''}</span></td>
           <td>$${paid.toFixed(2)}</td>
           <td>$${used.toFixed(2)}</td>
@@ -886,7 +893,7 @@
           <div>
             <div class="hw-who">${hw.assigned_to}</div>
             <div class="hw-task">${hw.task}</div>
-            <div class="hw-due">Due: ${hw.due_date}</div>
+            <div class="hw-due">Due: ${formatDate(hw.due_date)} at 11:00 AM</div>
           </div>
           <button class="hw-btn ${done ? 'done' : ''}" onclick="toggleRow('Homework', '${hw.id}', ${!done})">
             ${done ? 'Done' : 'Mark as Done'}
