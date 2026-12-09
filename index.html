@@ -403,6 +403,13 @@
       color: var(--muted);
     }
 
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+    }
+
     .budget-table {
       width: 100%;
       border-collapse: collapse;
@@ -427,6 +434,24 @@
 
     .budget-table tr:last-child td {
       border-bottom: none;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.35rem 1.1rem;
+      }
+      .budget-table {
+        font-size: 0.82rem;
+      }
+      .budget-table th,
+      .budget-table td {
+        padding: 0.55rem 0.5rem;
+        white-space: nowrap;
+      }
+      .budget-table td:nth-child(2) {
+        white-space: normal;
+        min-width: 120px;
+      }
     }
 
     /* HOMEWORK */
@@ -639,20 +664,22 @@
           </div>
         </div>
 
-        <table class="budget-table">
-          <thead>
-            <tr>
-              <th>Session</th>
-              <th>Item & Purpose</th>
-              <th>Paid</th>
-              <th>Used</th>
-              <th>% of Cap</th>
-            </tr>
-          </thead>
-          <tbody id="budget-body">
-            <tr><td colspan="5" class="loading-msg">Loading budget...</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>Session</th>
+                <th>Item & Purpose</th>
+                <th>Paid</th>
+                <th>Used</th>
+                <th>% of Cap</th>
+              </tr>
+            </thead>
+            <tbody id="budget-body">
+              <tr><td colspan="5" class="loading-msg">Loading budget...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -669,10 +696,10 @@
   </main>
 
   <script>
-    // 1. PASTE YOUR GOOGLE APPS SCRIPT URL BELOW:
+    // 1. GOOGLE APPS SCRIPT URL:
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_mAYQ5PjjWL-9t9UxLkhD3g2lvuKHleJr96kaPXMlpQ2FabdF-CXwDogafoWocUhm/exec";
 
-    // 2. YOUR MANAGER PIN TO UNLOCK TASK CHECKBOXES:
+    // 2. MANAGER PIN TO UNLOCK TASK CHECKBOXES:
     const MANAGER_PIN = "3010";
 
     let isManagerUnlocked = false;
