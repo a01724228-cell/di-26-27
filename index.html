@@ -13,9 +13,11 @@
       --ink: #1e2430;         /* Dark slate-purple ink */
       --muted: #55596b;       /* Muted description text */
       --teal: #2dd4bf;        /* Lab Legends flask teal */
+      --teal-dark: #226b64;   /* Matte teal for progress & done states */
       --purple: #7c5dfa;      /* Lab Legends rival purple */
       --teal-btn: #2d6268;    /* Matte teal button */
       --border: #cfc7de;      /* Subtle purple-gray divider */
+      --danger: #b93838;      /* Over-budget warning */
     }
 
     * {
@@ -51,7 +53,6 @@
       gap: 0.75rem;
     }
 
-    /* TWO-TONE BADGE */
     .brand-tag {
       background: linear-gradient(135deg, var(--teal), var(--purple));
       color: #0d1b1e;
@@ -188,10 +189,17 @@
       box-shadow: 0 6px 0 rgba(36, 71, 76, 0.28);
     }
 
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
     .card h1 {
       font-size: 1.65rem;
       color: var(--nav);
-      margin-bottom: 0.45rem;
     }
 
     .card .desc {
@@ -201,7 +209,7 @@
       margin-bottom: 1.4rem;
     }
 
-    /* TEAM VALUES IMAGE / TBD BOX */
+    /* TEAM VALUES */
     .values-box {
       background-color: var(--card-inner);
       border-radius: 8px;
@@ -226,12 +234,266 @@
       letter-spacing: 0.5px;
     }
 
-    .placeholder-box {
-      padding: 3rem 1.5rem;
+    /* PROGRESS BARS */
+    .overall-box {
+      background-color: var(--card-inner);
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .bar-track {
+      background-color: #c8bfd9;
+      height: 14px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--teal-dark);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill.purple {
+      background-color: var(--purple);
+    }
+
+    .bar-fill.danger {
+      background-color: var(--danger);
+    }
+
+    /* NESTED TASK CARDS */
+    .unlock-btn {
+      background-color: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .unlock-btn.unlocked {
+      background-color: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    .task-group {
       background-color: var(--card-inner);
       border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .task-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .mini-list {
+      margin-top: 0.75rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      padding: 0.3rem 0.45rem;
+      border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .mini-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background-color: #b4aac7;
+      flex-shrink: 0;
+    }
+
+    .mini-row.done .status-dot {
+      background-color: var(--teal-dark);
+    }
+
+    .mini-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+
+    /* SCORING */
+    .score-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .score-item {
+      background-color: var(--card-inner);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+
+    .score-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--nav);
+      margin-bottom: 0.35rem;
+    }
+
+    .pts-tag {
+      background-color: var(--purple);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .score-item p {
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .rule-note {
+      margin-top: 1.1rem;
+      background-color: #d3cae4;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    /* BUDGET */
+    .budget-summary {
+      background-color: var(--card-inner);
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      margin-bottom: 1.1rem;
+    }
+
+    .budget-numbers {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+      color: var(--muted);
+    }
+
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background-color: var(--card-inner);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .budget-table th,
+    .budget-table td {
+      text-align: left;
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .budget-table th {
+      background-color: #d3cae4;
+      color: var(--nav);
+      font-weight: 700;
+    }
+
+    .budget-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* HOMEWORK */
+    .hw-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .hw-row {
+      background-color: var(--card-inner);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hw-who {
+      font-weight: 700;
+      color: var(--nav);
+      font-size: 0.95rem;
+    }
+
+    .hw-task {
+      font-size: 0.92rem;
+      margin-top: 0.15rem;
+    }
+
+    .hw-due {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .hw-row.done .hw-task {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .hw-btn {
+      background-color: var(--teal-btn);
+      color: #f4f2f8;
+      border: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hw-btn:hover {
+      background-color: #36737a;
+    }
+
+    .hw-btn.done {
+      background-color: #b4aac7;
+      color: var(--ink);
+    }
+
+    .loading-msg {
+      padding: 2rem;
       text-align: center;
       color: var(--muted);
+      background-color: var(--card-inner);
+      border-radius: 8px;
       font-weight: 600;
     }
   </style>
@@ -265,6 +527,7 @@
 
   <!-- SINGLE ACTIVE SECTION -->
   <main>
+    <!-- 1. TEAM VALUES -->
     <section id="view-values" class="view active">
       <div class="card">
         <h1>Team Values</h1>
@@ -276,40 +539,146 @@
       </div>
     </section>
 
+    <!-- 2. PROGRESS TRACKER -->
     <section id="view-progress" class="view">
       <div class="card">
-        <h1>Progress Tracker</h1>
+        <div class="card-top">
+          <h1>Progress Tracker</h1>
+          <button class="unlock-btn" id="managerUnlockBtn" onclick="toggleManagerMode()">Manager Lock</button>
+        </div>
         <p class="desc">What we've completed so far and what's left before competition day.</p>
-        <div class="placeholder-box">Progress Tracker</div>
+
+        <div class="overall-box">
+          <div class="bar-label">
+            <span>Overall Progress</span>
+            <span id="overall-pct">0%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill purple" id="overall-bar"></div>
+          </div>
+        </div>
+
+        <div id="tasks-container">
+          <div class="loading-msg">Loading progress...</div>
+        </div>
       </div>
     </section>
 
+    <!-- 3. SCORING -->
     <section id="view-scoring" class="view">
       <div class="card">
         <h1>Scoring</h1>
         <p class="desc">What earns points in Lab Legends and how much each element is worth.</p>
-        <div class="placeholder-box">Scoring</div>
+
+        <div class="score-grid">
+          <div class="score-item">
+            <div class="score-head">
+              <span>Rivals, Shared Goal & Motivations</span>
+              <span class="pts-tag">Up to 115 pts</span>
+            </div>
+            <p>Two distinct Rivals pursuing the same goal, clear motivations for why each wants it, and spoken research behind the two applied sciences.</p>
+          </div>
+
+          <div class="score-item">
+            <div class="score-head">
+              <span>Applied Science 1 — Technical Demonstration</span>
+              <span class="pts-tag">Up to 45 pts</span>
+            </div>
+            <p>A live science demonstration using technical methods. Less direct hands-on involvement earns higher Technical Design and Innovation points.</p>
+          </div>
+
+          <div class="score-item">
+            <div class="score-head">
+              <span>Applied Science 2 — Theatrical Demonstration</span>
+              <span class="pts-tag">Up to 30 pts</span>
+            </div>
+            <p>A second, different branch of applied science shown through theatrical methods like acting, props, movement, sound, or lighting.</p>
+          </div>
+
+          <div class="score-item">
+            <div class="score-head">
+              <span>Live-Action Montage</span>
+              <span class="pts-tag">Up to 50 pts</span>
+            </div>
+            <p>A live sequence using acting, movement, props, or sound to show time passing or events unfolding without pre-recorded video.</p>
+          </div>
+
+          <div class="score-item">
+            <div class="score-head">
+              <span>Team Choice Elements (2 Total)</span>
+              <span class="pts-tag">Up to 60 pts</span>
+            </div>
+            <p>Two special skills, props, songs, or talents (30 pts each) that showcase what the team does best and connect to the story.</p>
+          </div>
+        </div>
+
+        <div class="rule-note">
+          <strong>Key Stage Rules:</strong> Everything must happen inside the <strong>8ft × 10ft</strong> presentation area in <strong>under 8 minutes</strong> (including setup). Say every key element clearly out loud so Appraisers never have to guess.
+        </div>
       </div>
     </section>
 
+    <!-- 4. BUDGET TRACKER -->
     <section id="view-budget" class="view">
       <div class="card">
         <h1>Budget Tracker</h1>
         <p class="desc">How much of our challenge budget we've used and what's left.</p>
-        <div class="placeholder-box">Budget Tracker</div>
+
+        <div class="budget-summary">
+          <div class="bar-label">
+            <span>DI Stage Budget Used</span>
+            <span id="budget-pct">0%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="budget-bar"></div>
+          </div>
+          <div class="budget-numbers">
+            <span>Used on stage: <strong>$<span id="budget-used">0</span></strong> / $<span id="budget-max">3475.83</span></span>
+            <span>Remaining: <strong>$<span id="budget-left">3475.83</span></strong></span>
+            <span>Total spent at store: <strong>$<span id="budget-paid">0</span></strong></span>
+          </div>
+        </div>
+
+        <table class="budget-table">
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Item & Purpose</th>
+              <th>Paid</th>
+              <th>Used</th>
+              <th>% of Cap</th>
+            </tr>
+          </thead>
+          <tbody id="budget-body">
+            <tr><td colspan="5" class="loading-msg">Loading budget...</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
+    <!-- 5. HOMEWORK -->
     <section id="view-homework" class="view">
       <div class="card">
         <h1>Homework</h1>
-        <p class="desc">Tasks assigned during our session. Click "Mark as done" on yours once it's done.</p>
-        <div class="placeholder-box">Homework</div>
+        <p class="desc">Tasks assigned during our session. Click "Mark as Done" on yours once it's done.</p>
+        <div id="hw-container" class="hw-list">
+          <div class="loading-msg">Loading homework...</div>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
+    // 1. PASTE YOUR GOOGLE APPS SCRIPT URL BELOW:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_mAYQ5PjjWL-9t9UxLkhD3g2lvuKHleJr96kaPXMlpQ2FabdF-CXwDogafoWocUhm/exec";
+
+    // 2. YOUR MANAGER PIN TO UNLOCK TASK CHECKBOXES:
+    const MANAGER_PIN = "3010";
+
+    let isManagerUnlocked = false;
+    let state = { tasks: [], budget: [], homework: [] };
+
+    // NAVIGATION MENU
     const menuBtn = document.getElementById('menuBtn');
     const dropdownMenu = document.getElementById('dropdownMenu');
     const navButtons = dropdownMenu.querySelectorAll('button');
@@ -338,6 +707,188 @@
         dropdownMenu.classList.remove('open');
       });
     });
+
+    // MANAGER LOCK TOGGLE
+    function toggleManagerMode() {
+      if (isManagerUnlocked) {
+        isManagerUnlocked = false;
+        const btn = document.getElementById('managerUnlockBtn');
+        btn.textContent = "Manager Lock";
+        btn.classList.remove('unlocked');
+        renderTasks();
+        return;
+      }
+      const entered = prompt("Enter Manager PIN to edit tasks:");
+      if (entered === MANAGER_PIN) {
+        isManagerUnlocked = true;
+        const btn = document.getElementById('managerUnlockBtn');
+        btn.textContent = "Unlocked (Click to Lock)";
+        btn.classList.add('unlocked');
+        renderTasks();
+      } else if (entered !== null) {
+        alert("Incorrect PIN.");
+      }
+    }
+
+    // LOAD DATA FROM GOOGLE SHEETS
+    async function loadData() {
+      try {
+        const res = await fetch(SCRIPT_URL);
+        state = await res.json();
+        renderTasks();
+        renderBudget();
+        renderHomework();
+      } catch (err) {
+        console.error(err);
+        document.querySelectorAll('.loading-msg').forEach(el => {
+          el.textContent = "Could not load data. Check your Apps Script URL.";
+        });
+      }
+    }
+
+    function isTrue(val) {
+      return val === true || String(val).toUpperCase() === "TRUE";
+    }
+
+    // RENDER TASKS
+    function renderTasks() {
+      const container = document.getElementById('tasks-container');
+      container.innerHTML = '';
+
+      const bigTasks = state.tasks.filter(t => !t.parent_id && t.id);
+      const miniTasks = state.tasks.filter(t => t.parent_id);
+
+      let pctSum = 0;
+
+      bigTasks.forEach(bt => {
+        const children = miniTasks.filter(m => m.parent_id === bt.id);
+        let pct = 0;
+        if (children.length > 0) {
+          const doneCount = children.filter(c => isTrue(c.done)).length;
+          pct = Math.round((doneCount / children.length) * 100);
+        } else {
+          pct = isTrue(bt.done) ? 100 : 0;
+        }
+        pctSum += pct;
+
+        const group = document.createElement('div');
+        group.className = 'task-group';
+        group.innerHTML = `
+          <div class="bar-label">
+            <span>${bt.title}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="mini-list">
+            ${children.map(c => {
+              const done = isTrue(c.done);
+              const control = isManagerUnlocked
+                ? `<input type="checkbox" ${done ? 'checked' : ''} onchange="toggleRow('Tasks', '${c.id}', this.checked)" />`
+                : `<span class="status-dot"></span>`;
+              return `
+                <div class="mini-row ${done ? 'done' : ''}">
+                  ${control}
+                  <span>${c.title}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        container.appendChild(group);
+      });
+
+      const overall = bigTasks.length ? Math.round(pctSum / bigTasks.length) : 0;
+      document.getElementById('overall-pct').textContent = overall + '%';
+      document.getElementById('overall-bar').style.width = overall + '%';
+    }
+
+    // RENDER BUDGET
+    function renderBudget() {
+      const tbody = document.getElementById('budget-body');
+      tbody.innerHTML = '';
+      if (!state.budget.length) return;
+
+      const maxBudget = Number(state.budget[0].total_budget) || 3475.83;
+      let usedTotal = 0;
+      let paidTotal = 0;
+
+      state.budget.forEach(row => {
+        const paid = Number(row.total_cost) || 0;
+        const used = Number(row.used_cost) || 0;
+        usedTotal += used;
+        paidTotal += paid;
+        const rowPct = ((used / maxBudget) * 100).toFixed(1);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.session || ''}</td>
+          <td><strong>${row.item}</strong><br><span style="color:var(--muted);font-size:0.8rem;">${row.purpose || ''}</span></td>
+          <td>$${paid.toFixed(2)}</td>
+          <td>$${used.toFixed(2)}</td>
+          <td>${rowPct}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const remaining = Math.max(0, maxBudget - usedTotal);
+      const pct = ((usedTotal / maxBudget) * 100).toFixed(1);
+
+      document.getElementById('budget-max').textContent = maxBudget.toFixed(2);
+      document.getElementById('budget-used').textContent = usedTotal.toFixed(2);
+      document.getElementById('budget-left').textContent = remaining.toFixed(2);
+      document.getElementById('budget-paid').textContent = paidTotal.toFixed(2);
+      document.getElementById('budget-pct').textContent = pct + '%';
+
+      const bar = document.getElementById('budget-bar');
+      bar.style.width = Math.min(100, Number(pct)) + '%';
+      if (usedTotal > maxBudget) bar.classList.add('danger');
+    }
+
+    // RENDER HOMEWORK
+    function renderHomework() {
+      const container = document.getElementById('hw-container');
+      container.innerHTML = '';
+
+      state.homework.forEach(hw => {
+        const done = isTrue(hw.done);
+        const row = document.createElement('div');
+        row.className = `hw-row ${done ? 'done' : ''}`;
+        row.innerHTML = `
+          <div>
+            <div class="hw-who">${hw.assigned_to}</div>
+            <div class="hw-task">${hw.task}</div>
+            <div class="hw-due">Due: ${hw.due_date}</div>
+          </div>
+          <button class="hw-btn ${done ? 'done' : ''}" onclick="toggleRow('Homework', '${hw.id}', ${!done})">
+            ${done ? 'Done' : 'Mark as Done'}
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // SYNC CHECKOFFS TO GOOGLE SHEETS
+    async function toggleRow(sheet, id, newState) {
+      const list = sheet === 'Tasks' ? state.tasks : state.homework;
+      const item = list.find(x => x.id === id);
+      if (item) item.done = newState;
+
+      if (sheet === 'Tasks') renderTasks();
+      if (sheet === 'Homework') renderHomework();
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ sheet, id, done: newState })
+        });
+      } catch (err) {
+        console.error("Sync failed:", err);
+      }
+    }
+
+    loadData();
   </script>
 </body>
 </html>
