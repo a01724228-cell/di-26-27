@@ -133,7 +133,7 @@
     }
 
     .dropdown-menu.open {
-      max-height: 320px;
+      max-height: 380px;
       opacity: 1;
       pointer-events: auto;
     }
@@ -232,6 +232,48 @@
       font-weight: 700;
       font-size: 1.1rem;
       letter-spacing: 0.5px;
+    }
+
+    /* WEEKLY PLAN */
+    .plan-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .plan-item {
+      background-color: var(--card-inner);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      border-left: 4px solid var(--purple);
+    }
+
+    .plan-num {
+      background-color: var(--nav);
+      color: #f4f2f8;
+      font-weight: 800;
+      font-size: 0.85rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .plan-title {
+      font-weight: 700;
+      color: var(--nav);
+      font-size: 1rem;
+    }
+
+    .plan-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
     }
 
     /* PROGRESS BARS */
@@ -543,6 +585,7 @@
 
     <nav class="dropdown-menu" id="dropdownMenu">
       <button class="active" data-target="view-values">Team Values</button>
+      <button data-target="view-plan">Weekly Plan</button>
       <button data-target="view-progress">Progress Tracker</button>
       <button data-target="view-scoring">Scoring</button>
       <button data-target="view-budget">Budget Tracker</button>
@@ -564,7 +607,45 @@
       </div>
     </section>
 
-    <!-- 2. PROGRESS TRACKER -->
+    <!-- 2. WEEKLY PLAN -->
+    <section id="view-plan" class="view">
+      <div class="card">
+        <h1>Weekly Plan</h1>
+        <p class="desc">What we're focusing on in this week's session.</p>
+        <div class="plan-list">
+          <div class="plan-item">
+            <div class="plan-num">1</div>
+            <div>
+              <div class="plan-title">Team Values</div>
+              <div class="plan-sub">Agree on our shared values and how we'll hold each other accountable.</div>
+            </div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-num">2</div>
+            <div>
+              <div class="plan-title">Instant Challenge Practice</div>
+              <div class="plan-sub">Timed teamwork drill to sharpen quick problem-solving under pressure.</div>
+            </div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-num">3</div>
+            <div>
+              <div class="plan-title">Finalize Script</div>
+              <div class="plan-sub">Lock in dialogue, pacing, and all spoken scoring elements.</div>
+            </div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-num">4</div>
+            <div>
+              <div class="plan-title">Start Painting Backdrop</div>
+              <div class="plan-sub">Lay down the base colors and first layer on our backdrop panels.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROGRESS TRACKER -->
     <section id="view-progress" class="view">
       <div class="card">
         <div class="card-top">
@@ -589,7 +670,7 @@
       </div>
     </section>
 
-    <!-- 3. SCORING -->
+    <!-- 4. SCORING -->
     <section id="view-scoring" class="view">
       <div class="card">
         <h1>Scoring</h1>
@@ -643,7 +724,7 @@
       </div>
     </section>
 
-    <!-- 4. BUDGET TRACKER -->
+    <!-- 5. BUDGET TRACKER -->
     <section id="view-budget" class="view">
       <div class="card">
         <h1>Budget Tracker</h1>
@@ -683,7 +764,7 @@
       </div>
     </section>
 
-    <!-- 5. HOMEWORK -->
+    <!-- 6. HOMEWORK -->
     <section id="view-homework" class="view">
       <div class="card">
         <h1>Homework</h1>
